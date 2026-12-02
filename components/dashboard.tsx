@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { supabase, formatDate, formatRupiah, withRequestTimeout } from "@/lib/supabase";
+import { pesanError } from "@/lib/pesanError";
 import { PageHeading, useToast } from "@/components/app-shell";
 import { StateMessage, StatusBadge } from "@/components/management";
 
@@ -73,7 +74,7 @@ export default function Dashboard() {
       setTasks((taskResult.data ?? []).map((task: Row) => ({ ...task, nama_proyek: projectMap.get(String(task.id_proyek))?.nama ?? "Proyek tidak ditemukan" })));
       setMonthlyPayments(monthSeries(paymentResult.data ?? [], asOf));
     } catch (cause) {
-      const message = cause instanceof Error ? cause.message : "Ringkasan dashboard gagal dimuat.";
+      const message = pesanError(cause);
       setError(message); toast(message, "error");
     } finally { setLoading(false); }
   }, [toast]);

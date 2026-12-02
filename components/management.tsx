@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { supabase, SOURCES, PROJECT_STATUSES, formatRupiah, formatDate, withRequestTimeout } from "@/lib/supabase";
 import { PageHeading, useToast } from "@/components/app-shell";
+import { pesanError } from "@/lib/pesanError";
 
 type AnyRow = Record<string, string | number | null | undefined>;
 type FormValues = Record<string, string>;
@@ -12,7 +13,7 @@ const blankClient: FormValues = { nama: "", email: "", asal_kota: "", sumber_kli
 const blankProject: FormValues = { nama: "", id_klien: "", status: "Direncanakan", nilai_kontrak: "" };
 
 export function StateMessage({ kind, message, onRetry }: { kind: "loading" | "empty" | "error"; message: string; onRetry?: () => void }) {
-  return <div className={`state-message ${kind}`}>{kind === "loading" ? <span className="spinner" /> : <span className="state-icon" aria-hidden="true">{kind === "error" ? "!" : "◌"}</span>}<b>{kind === "loading" ? "Memuat data" : kind === "error" ? "Data belum dapat dimuat" : "Belum ada data"}</b><p>{message}</p>{onRetry && <button type="button" className="button secondary small-button" onClick={onRetry}>Coba lagi</button>}</div>;
+  return <div className={`state-message ${kind}`}>{kind === "loading" ? <span className="spinner" /> : <span className="state-icon" aria-hidden="true">{kind === "error" ? "!" : "◌"}</span>}<b>{kind === "loading" ? "Memuat data" : kind === "error" ? "Data belum dapat dimuat" : "Belum ada data"}</b><p>{kind === "error" ? pesanError(message) : message}</p>{onRetry && <button type="button" className="button secondary small-button" onClick={onRetry}>Coba lagi</button>}</div>;
 }
 
 export function StatusBadge({ value }: { value: string }) {
@@ -193,7 +194,7 @@ export function Dashboard() {
   const load=useCallback(async()=>{if(!supabase)return;setBusy(true);setError("");try{const [i,p,s]=await withRequestTimeout(Promise.all([supabase.from("v_invoice_piutang").select("*"),supabase.from("v_proyek_progres").select("*"),supabase.from("v_rekap_dashboard").select("*").single()]));if(i.error||p.error||s.error){setError(i.error?.message??p.error?.message??s.error?.message??"Gagal memuat ringkasan.");setBusy(false);return;}setInvoices(i.data??[]);setProjects(p.data??[]);setSummary(s.data??{});setBusy(false);}catch(cause){setError(cause instanceof Error?cause.message:"Gagal memuat ringkasan.");setBusy(false);}},[]);
   useEffect(()=>{const timer=window.setTimeout(()=>{void load();},0);return()=>window.clearTimeout(timer);},[load]);
   const outstanding=Number(summary.total_piutang??0);const paid=Number(summary.total_dibayar??0);const late=invoices.filter(r=>r.status_tagihan==="Terlambat");
-  return <><PageHeading eyebrow="SELAMAT DATANG KEMBALI" title="Ringkasan" description="Pantau kesehatan proyek dan arus pembayaran PT Intrasol." action={<span className="date-pill">◷ &nbsp;{today}</span>}/>
+  return <><PageHeading eyebrow="SELAMAT DATANG KEMBALI" title="Ringkasan" description="Pantau kesehatan proyek dan arus pembayaran Anda." action={<span className="date-pill">◷ &nbsp;{today}</span>}/>
     {error&&<div className="inline-error">{error} <button onClick={()=>void load()}>Muat ulang</button></div>}
     <div className="welcome-banner"><div><p className="eyebrow">RUANG KERJA INTRASOL</p><h2>Progres nyata, penagihan lebih terarah.</h2><p>Satu tempat untuk melihat tim, proyek, dan komitmen pembayaran.</p></div><div className="banner-art" aria-hidden="true"><span>◷</span><i>↗</i></div></div>
      <div className="stats-grid">{[["Nilai kontrak",formatRupiah(summary.total_nilai_kontrak),"Seluruh proyek terdaftar","▤","green-icon"],["Pembayaran diterima",formatRupiah(paid),"Akumulasi pembayaran","↙","blue-icon"],["Piutang berjalan",formatRupiah(outstanding),`${summary.invoice_terlambat??0} invoice terlambat`,"◷","amber-icon"],["Klien terdaftar",String(summary.jumlah_klien??0),`${summary.jumlah_proyek??0} proyek tercatat`,"♙","violet-icon"]].map(([label,value,detail,icon,color])=><div className="stat-card" key={label}><span className={`stat-icon ${color}`}>{icon}</span><span className="stat-label">{label}</span><b className="stat-value">{busy?<span className="skeleton"/>:value}</b><small>{detail}</small><span className="stat-spark">↗</span></div>)}</div>
@@ -203,5 +204,4 @@ export function Dashboard() {
   </>;
 }
 
-export function PlaceholderPage({ title }: { title: string }) { return <><PageHeading eyebrow="INOTRACK WORKSPACE" title={title} description={`Ruang kerja ${title.toLowerCase()} akan terhubung dengan alur operasional InvoTrack.`}/><section className="dashboard-panel coming-soon"><div className="coming-icon">✦</div><h2>{title} segera hadir</h2><p>Halaman ini sudah tersedia dalam navigasi. Pengelolaan klien dan proyek dapat digunakan sekarang.</p></section></>; }
-
+export function PlaceholderPage({ title }: { title: string }) { return <><PageHeading eyebrow="RUANG KERJA INOTRACK" title={title} description={`Ruang kerja ${title.toLowerCase()} akan terhubung dengan alur operasional InvoTrack.`}/><section className="dashboard-panel coming-soon"><div className="coming-icon">✦</div><h2>{title} segera hadir</h2><p>Halaman ini sudah tersedia dalam navigasi. Pengelolaan klien dan proyek dapat digunakan sekarang.</p></section></>; }

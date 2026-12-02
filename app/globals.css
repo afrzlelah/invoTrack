@@ -2986,6 +2986,60 @@ tbody tr:hover {
 .installment-row small { color: var(--text-muted); }
 .billing-table-section { margin-top: var(--space-lg); }
 
+/* ─── Autentikasi dan Profil ───────────────────────────── */
+.auth-page .login-aside { min-height: 100vh; }
+.auth-benefits { display: grid; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; color: rgba(255,255,255,.86); font-size: 14px; }
+.auth-benefits li::before { content: "✓"; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 9px; border-radius: 50%; background: rgba(220,244,157,.18); color: #d9f29b; font-weight: 700; }
+.auth-page .login-main { overflow-y: auto; }
+.auth-page .login-form-wrap { padding: 20px 0; }
+.auth-page .login-form { gap: 15px; }
+.auth-page .login-form .field { gap: 7px; }
+.auth-page .login-form input { min-height: 44px; }
+.auth-error { margin: 16px 0 4px; padding: 12px 14px; border: 1px solid #f4c7c2; border-radius: var(--radius-sm); background: var(--danger-bg); color: var(--danger-text); font-size: 13px; }
+.field-error { color: var(--danger-text); font-size: 12px; font-weight: 500; }
+.field input[aria-invalid="true"] { border-color: var(--color-danger); }
+.optional-label { color: var(--text-muted); font-size: 12px; font-weight: 400; }
+.password-field { position: relative; display: flex; align-items: center; }
+.password-field input { width: 100%; padding-right: 94px; }
+.password-field button { position: absolute; right: 11px; border: 0; background: transparent; color: var(--color-primary-strong); font-size: 11px; font-weight: 600; cursor: pointer; }
+.auth-switch { margin: 18px 0 0; text-align: center; color: var(--text-muted); font-size: 13px; }
+.auth-switch a { color: var(--color-primary-strong); font-weight: 700; text-decoration: none; }
+.auth-success-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #f7f9f3; }
+.auth-success-card { width: min(460px,100%); padding: 36px; border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); background: white; box-shadow: 0 16px 48px rgba(26,46,5,.08); text-align: center; }
+.auth-success-card .brand-mark { margin: 0 auto 22px; }
+.success-check { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 auto 18px; border-radius: 50%; background: #edf5df; color: var(--color-primary-strong); font-size: 24px; }
+.auth-success-card h1 { margin: 0 0 10px; font-size: 25px; }
+.auth-success-card > p:not(.eyebrow) { margin: 0 0 24px; color: var(--text-muted); font-size: 14px; line-height: 1.65; }
+.auth-success-card .button { display: inline-flex; text-decoration: none; }
+.top-actions { gap: 14px; }
+.top-logout { border: 0; background: transparent; color: var(--text-muted); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.top-logout:hover { color: var(--color-danger); }
+.user-chip { text-decoration: none; color: var(--color-text); }
+.profile-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-lg); }
+.profile-card { padding: var(--space-xl); }
+.profile-card-heading { display: flex; align-items: flex-start; gap: 13px; margin-bottom: var(--space-lg); }
+.profile-card-heading h2 { margin: 0 0 5px; font-size: 17px; }
+.profile-card-heading .muted { margin: 0; font-size: 13px; }
+.profile-icon { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: var(--radius-sm); background: #eff4e8; color: var(--color-primary-strong); }
+.profile-form { display: grid; gap: var(--space-md); }
+.profile-form .button { justify-self: start; margin-top: 4px; }
+.profile-form input:disabled { background: var(--color-surface-muted); color: var(--text-muted); cursor: not-allowed; }
+.profile-data-card { grid-column: 1/-1; }
+.profile-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.button.danger-outline { border: 1px solid #efb9b3; background: white; color: var(--danger-text); }
+.button.danger-outline:hover { background: var(--danger-bg); }
+.profile-logout { display: flex; justify-content: space-between; align-items: center; gap: var(--space-lg); margin-top: var(--space-lg); padding: var(--space-lg) var(--space-xl); border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); background: white; }
+.profile-logout > div { display: grid; gap: 4px; }
+.profile-logout small { color: var(--text-muted); }
+.dialog-backdrop { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: rgba(15,24,8,.48); }
+.confirm-dialog { width: min(480px,100%); padding: 26px; border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); background: white; box-shadow: 0 20px 60px rgba(0,0,0,.18); }
+.confirm-dialog h2 { margin: 12px 0 8px; font-size: 20px; }
+.confirm-dialog > p { margin: 0 0 18px; color: var(--text-muted); font-size: 13px; line-height: 1.6; }
+.danger-dialog-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--danger-bg); color: var(--danger-text); font-weight: 800; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-sm); margin-top: var(--space-lg); }
+.button.danger { border: 1px solid var(--color-danger); background: var(--color-danger); color: white; }
+.button.danger:disabled { opacity: .5; cursor: not-allowed; }
+
 @media (max-width: 760px) {
   .workflow-section, .project-work-header { padding: var(--space-lg); }
   .inline-client-fields, .inline-task-builder, .billing-dashboard-grid { grid-template-columns: 1fr; }
@@ -3008,4 +3062,14 @@ tbody tr:hover {
   .client-receivable-list strong { grid-column: 2; }
   .client-receivable-list a:last-child { grid-column: 3; grid-row: 1/4; }
   .project-financial-strip b { font-size: 12px; }
+  .auth-page .login-main { min-height: 100vh; }
+  .auth-page .login-form-wrap { width: min(100%,440px); }
+  .profile-grid { grid-template-columns: 1fr; }
+  .profile-data-card { grid-column: auto; }
+  .profile-card { padding: var(--space-lg); }
+  .profile-logout { padding: var(--space-md); }
+  .top-actions .today-label { display: none; }
+  .top-actions { gap: 8px; }
+  .top-actions .user-chip > span:last-child, .top-logout { display: none; }
+  .auth-success-card { padding: 26px; }
 }
