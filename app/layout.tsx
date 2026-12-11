@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="id" className="h-full antialiased">
+      <meta name="google-site-verification" content="IzDKg9ABaT6aUcTWUkikQmArMsj9ZJzfc0ceC1I3piw" />
       <body className="min-h-full"><AuthProvider><AppShell>{children}</AppShell></AuthProvider></body>
     </html>
   );
